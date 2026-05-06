@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色の心理学ワークショップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #222;
+    --text: #f0ece4;
+    --text-muted: #888;
+    --accent: #e8d5a0;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .hero-bg div {
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 0.4; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1.02); }
+  }
+
+  .hero-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 0.85;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 480px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+    margin-bottom: 40px;
+  }
+
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--text-muted);
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION LAYOUT ===== */
+  section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* ===== COLOR CARDS ===== */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .color-card {
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .color-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+
+  .color-card.active {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .color-swatch {
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .color-name-jp {
+    font-size: 18px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    mix-blend-mode: normal;
+  }
+
+  .color-card-body {
+    background: var(--surface);
+    padding: 12px 14px;
+  }
+
+  .color-name-en {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .color-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .kw {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-muted);
+  }
+
+  /* ===== DETAIL PANEL ===== */
+  .detail-panel {
+    margin-top: 32px;
+    border-radius: var(--radius);
+    padding: 32px;
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.06);
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .detail-panel.show {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .detail-dot {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .detail-title {
+    font-size: 28px;
+    font-weight: 900;
+  }
+
+  .detail-en {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  }
+
+  .detail-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .detail-box-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .detail-box p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #ccc;
+  }
+
+  .detail-brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand-tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #bbb;
+  }
+
+  .think-q {
+    margin-top: 16px;
+    padding: 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(232,213,160,0.06);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #ddd;
+  }
+
+  .think-q strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  /* ===== IMAGE SCALE ===== */
+  .scale-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .scale-canvas {
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .axis-label {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .axis-x-left { top: 50%; left: 8px; transform: translateY(-50%); }
+  .axis-x-right { top: 50%; right: 8px; transform: translateY(-50%); }
+  .axis-y-top { top: 8px; left: 50%; transform: translateX(-50%); }
+  .axis-y-bottom { bottom: 8px; left: 50%; transform: translateX(-50%); }
+
+  .axis-line-h {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .axis-line-v {
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    bottom: 5%;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .scale-dot {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    z-index: 2;
+  }
+
+  .scale-dot:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    z-index: 10;
+  }
+
+  .scale-dot span {
+    pointer-events: none;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  /* ===== WORK SECTION ===== */
+  .work-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 40px;
+    margin-top: 0;
+  }
+
+  .work-question {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .work-pick-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .work-color-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+
+  .work-color-btn:hover { transform: scale(1.15); }
+  .work-color-btn.selected { border-color: var(--accent); transform: scale(1.2); }
+
+  .work-result {
+    display: none;
+    padding: 24px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .work-result.show { display: block; }
+
+  .work-result-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .work-result p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ccc;
+  }
+
+  textarea {
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  textarea:focus { border-color: rgba(232,213,160,0.4); }
+  textarea::placeholder { color: var(--text-muted); }
+
+  .btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ===== DIVIDER ===== */
+  .full-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 40px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 40px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-label">WORKSHOP / 色の心理学</div>
+  <h1>
+    色が語る、<br>
+    <span>COLOR</span>
+    心の声。
+  </h1>
+  <p class="hero-desc">
+    私たちは毎日、色から無意識に影響を受けています。<br>
+    このワークショップでは「色彩心理学」の基礎を学び、<br>
+    自分のイメージカラーを言語化します。
+  </p>
+  <div class="scroll-hint">SCROLL TO EXPLORE</div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- SECTION 1: 色と心理 -->
+<section>
+  <div class="section-label">SECTION 01</div>
+  <h2 class="section-title">色は感情を動かす</h2>
+  <p class="section-sub">
+    色彩心理学とは、色が人間の感情・行動・判断に与える影響を研究する学問です。<br>
+    各色をクリックして、その色が持つ心理効果を調べてみましょう。
+  </p>
+
+  <div class="color-grid" id="colorGrid"></div>
+  <div class="detail-panel" id="detailPanel"></div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- SECTION 2: イメージスケール -->
+<section>
+  <div class="section-label">SECTION 02</div>
+  <h2 class="section-title">イメージスケール</h2>
+  <p class="section-sub">
+    日本色彩研究所（NCD）の「小林重順モデル」に基づく色のマップです。<br>
+    縦軸＝やわらかさ↔かたさ、横軸＝あたたかさ↔つめたさ。<br>
+    色の●をクリックして確認してみよう。
+  </p>
+
+  <div class="scale-wrapper">
+    <div class="scale-canvas" id="scaleCanvas">
+      <div class="axis-line-h"></div>
+      <div class="axis-line-v"></div>
+      <div class="axis-label axis-y-top">SOFT やわらかい</div>
+      <div class="axis-label axis-y-bottom">HARD かたい</div>
+      <div class="axis-label axis-x-left">WARM</div>
+      <div class="axis-label axis-x-right">COOL</div>
+    </div>
+  </div>
+  <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:12px;">●をクリックすると色名が表示されます</p>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- SECTION 3: WORK -->
+<section>
+  <div class="section-label">SECTION 03 / WORKSHOP WORK</div>
+  <h2 class="section-title">自分のイメージカラーを見つけよう</h2>
+  <p class="section-sub">
+    「他者から見た自分」ではなく、「なりたい自分・ありたい自分」のイメージで選んでみよう。
+  </p>
+
+  <div class="work-section">
+    <p class="work-question">Q. 今の自分、またはなりたい自分を表す色を<strong>1〜3色</strong>選んでください。</p>
+    <div class="work-pick-area" id="workPick"></div>
+    <button class="btn" onclick="showWorkResult()">このイメージで分析する →</button>
+
+    <div class="work-result" id="workResult">
+      <div class="work-result-title" id="workResultTitle"></div>
+      <p id="workResultText"></p>
+      <textarea placeholder="なぜその色を選んだか、自分の言葉で書いてみよう（例：青を選んだのは、冷静でいたい自分がいるから…）"></textarea>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  色の心理学ワークショップ — JR西日本 × Loohcs志塾
+</div>
+
+<script>
+// ===== DATA =====
+const colors = [
+  {
+    id: 'red', jp: '赤', en: 'RED',
+    hex: '#E63946',
+    keywords: ['情熱', '興奮', 'エネルギー', '危険'],
+    effect: '交感神経を刺激し、心拍数・血圧を上昇させる。行動意欲や食欲を高める効果がある。',
+    positive: '情熱、リーダーシップ、勇気、活力',
+    negative: '怒り、衝動、暴力的印象、プレッシャー',
+    brands: ['コカ・コーラ', 'YouTube', 'ユニクロ', 'McDonald\'s'],
+    question: '赤を選ぶ人は行動力があり、目標に向かって全力で突き進みたい気持ちが強い傾向があります。あなたが「燃えている」と感じるのはどんな場面ですか？',
+    scaleX: 10, scaleY: 75 // warm, hard寄り
+  },
+  {
+    id: 'orange', jp: 'オレンジ', en: 'ORANGE',
+    hex: '#FF8C42',
+    keywords: ['明るさ', '社交性', '創造性', '温かみ'],
+    effect: '赤ほど強烈でなく、明るく社交的な印象を与える。コミュニケーション意欲を高める。',
+    positive: '活発、フレンドリー、楽観的、親しみやすさ',
+    negative: '軽薄、落ち着きのなさ、安っぽさ',
+    brands: ['Amazon', 'Fanta', 'Harley-Davidson', '楽天'],
+    question: '橙を選ぶ人は、人との繋がりや明るい雰囲気を大切にする傾向があります。あなたが最も活き活きできる環境はどんな場所ですか？',
+    scaleX: 15, scaleY: 60
+  },
+  {
+    id: 'yellow', jp: '黄', en: 'YELLOW',
+    hex: '#FFD166',
+    keywords: ['希望', '明晰さ', '好奇心', '注目'],
+    effect: '視覚的に最も認識されやすい色。知的活動・注意力を高め、創造性を刺激する。',
+    positive: '楽観主義、知性、明るさ、新しさ',
+    negative: '不安、裏切り、注意（警告色）',
+    brands: ['マクドナルド（M字）', 'IKEA', 'Post-it', 'National Geographic'],
+    question: '黄を選ぶ人は知的好奇心が旺盛で、新しいものに興味を持ちやすい傾向があります。最近「面白い！」と思ったことは何ですか？',
+    scaleX: 22, scaleY: 30
+  },
+  {
+    id: 'green', jp: '緑', en: 'GREEN',
+    hex: '#4CAF50',
+    keywords: ['自然', '安心', '成長', 'バランス'],
+    effect: '副交感神経を活性化し、心身をリラックスさせる。疲労回復・集中力向上に効果的。',
+    positive: '健康、調和、誠実さ、成長、環境意識',
+    negative: '嫉妬、単調さ、停滞感',
+    brands: ['スターバックス', 'Whole Foods', 'LINE', 'Spotify'],
+    question: '緑を選ぶ人は、調和・安定・持続的な成長を大切にする傾向があります。あなたが「安心できる」と感じるのはどんな状態ですか？',
+    scaleX: 55, scaleY: 25
+  },
+  {
+    id: 'blue', jp: '青', en: 'BLUE',
+    hex: '#3A86FF',
+    keywords: ['信頼', '冷静', '誠実', '知性'],
+    effect: '血圧・心拍数を下げ、冷静さと集中力を高める。信頼・誠実のイメージが最も強い色。',
+    positive: '安定、信頼、透明性、落ち着き',
+    negative: '冷淡さ、孤独感、保守的',
+    brands: ['Facebook', 'Samsung', 'ANA', 'トヨタ', 'IBM'],
+    question: '青を選ぶ人は、論理的思考と誠実さを重んじる傾向があります。あなたが「信頼されたい」と思う場面はどんな時ですか？',
+    scaleX: 75, scaleY: 70
+  },
+  {
+    id: 'purple', jp: '紫', en: 'PURPLE',
+    hex: '#9B5DE5',
+    keywords: ['高貴', '神秘', '創造性', '独自性'],
+    effect: '赤の情熱と青の知性が融合した色。創造性・霊性・独自のセンスを刺激する。',
+    positive: '個性、直感力、芸術性、カリスマ性',
+    negative: '高慢、非現実的、孤高すぎる印象',
+    brands: ['Cadbury', 'Hallmark', 'FedEx', 'Yahoo'],
+    question: '紫を選ぶ人は、独自の世界観と審美眼を持つ傾向があります。あなたが「他の人と違うな」と感じる自分のこだわりは何ですか？',
+    scaleX: 80, scaleY: 40
+  },
+  {
+    id: 'pink', jp: 'ピンク', en: 'PINK',
+    hex: '#FF85A1',
+    keywords: ['愛情', '優しさ', 'ケア', '可愛らしさ'],
+    effect: '攻撃性・怒りを鎮静化する効果（ベイカーミラー・ピンク）。温かみと共感を生む。',
+    positive: '愛情、優しさ、繊細さ、共感力',
+    negative: '幼稚さ、弱さの印象、依存心',
+    brands: ['Barbie', 'Victoria\'s Secret', 'Pink', 'T-Mobile'],
+    question: 'ピンクを選ぶ人は、他者への共感力と温かさを大切にする傾向があります。あなたが「誰かの役に立てた」と感じた出来事は？',
+    scaleX: 25, scaleY: 18
+  },
+  {
+    id: 'black', jp: '黒', en: 'BLACK',
+    hex: '#2D2D2D',
+    keywords: ['洗練', '権威', 'シンプル', '強さ'],
+    effect: '他の色を引き立てながら威厳・洗練を表現。自信と専門性のイメージを高める。',
+    positive: '上品さ、強さ、ミステリアス、プレミアム感',
+    negative: '圧迫感、孤立感、悲しみ',
+    brands: ['Apple', 'Chanel', 'Nike（黒ロゴ）', 'Audi'],
+    question: '黒を選ぶ人は、本質を追い求め「余計なものは省く」という信念を持つ傾向があります。あなたにとって「本質的なこと」は何ですか？',
+    scaleX: 65, scaleY: 88
+  },
+  {
+    id: 'white', jp: '白', en: 'WHITE',
+    hex: '#E0E0E0',
+    keywords: ['清潔', '純粋', '誠実', '可能性'],
+    effect: '空間を広く見せ、清潔感・純粋さを演出。白紙（ブランクキャンバス）の象徴。',
+    positive: '清潔、誠実、新しい始まり、透明性',
+    negative: '無機質さ、冷たさ、空虚感',
+    brands: ['Apple（白筐体）', 'MUJI（無印良品）', 'ユニクロ', 'Google'],
+    question: '白を選ぶ人は、先入観なく物事を見て「ゼロから作りたい」という意欲が高い傾向があります。あなたが白紙から作りたいものは何ですか？',
+    scaleX: 60, scaleY: 15
+  },
+  {
+    id: 'brown', jp: '茶', en: 'BROWN',
+    hex: '#8B5E3C',
+    keywords: ['安定', '信頼', '土台', '落ち着き'],
+    effect: '大地・木の色。根ざした安定感・信頼性を与える。質実剛健なイメージ。',
+    positive: '堅実、信頼、温かみ、自然との調和',
+    negative: '地味さ、古臭さ、保守的すぎる印象',
+    brands: ['UPS', 'M&M\'s（茶）', 'Hershey\'s'],
+    question: '茶を選ぶ人は、着実に積み上げることを大切にする傾向があります。あなたが「長く続けてきた」ことは何ですか？',
+    scaleX: 20, scaleY: 72
+  },
+  {
+    id: 'cyan', jp: '水色', en: 'LIGHT BLUE',
+    hex: '#48CAE4',
+    keywords: ['さわやか', '自由', '開放感', '夢'],
+    effect: '空や海の色。自由・開放感を呼び起こし、コミュニケーションを促進する。',
+    positive: 'さわやかさ、自由、夢、コミュニケーション',
+    negative: '幼稚さ、軽さ、責任回避のイメージ',
+    brands: ['Twitter/X', 'Tiffany & Co.', 'Samsung（水色系）'],
+    question: '水色を選ぶ人は、自由に発想し、枠にとらわれたくないという気持ちが強い傾向があります。あなたが「もっと自由にやりたい」と感じる場面は？',
+    scaleX: 75, scaleY: 22
+  },
+  {
+    id: 'gold', jp: 'ゴールド', en: 'GOLD',
+    hex: '#F4A537',
+    keywords: ['成功', '高品質', '挑戦', '輝き'],
+    effect: '太陽・富・達成の象徴。自己肯定感を高め、成功・向上心のイメージを強化する。',
+    positive: '成功、高品質、自信、輝き',
+    negative: '傲慢、物質主義、見栄',
+    brands: ['Rolex', 'Louis Vuitton', 'Oscar（アカデミー賞）'],
+    question: 'ゴールドを選ぶ人は、高い目標を持ち「一番」を目指す向上心が強い傾向があります。あなたが本気で「達成したい」目標は何ですか？',
+    scaleX: 30, scaleY: 52
+  },
+  {
+    id: 'navy', jp: '紺', en: 'NAVY',
+    hex: '#1B3A6B',
+    keywords: ['知性', '誠実', 'フォーマル', '深み'],
+    effect: '青よりも深く落ち着いた印象を与える。権威・知性・誠実さを高め、信頼を獲得しやすい。',
+    positive: '知性、誠実、品格、専門性、落ち着き',
+    negative: '堅苦しさ、融通のなさ、近寄りがたい印象',
+    brands: ['JAL', 'POLO Ralph Lauren', '大手銀行・官公庁'],
+    question: '紺を選ぶ人は、誠実さと専門性を大切にし「信頼される存在でありたい」という意識が強い傾向があります。あなたが「信頼してもらえた」と感じた経験は？',
+    scaleX: 82, scaleY: 80
+  },
+  {
+    id: 'yellowgreen', jp: '黄緑', en: 'YELLOW GREEN',
+    hex: '#76C442',
+    keywords: ['新鮮', '若さ', '成長', '希望'],
+    effect: '緑の安心感と黄の明るさが融合。新芽・春の色として、スタートや再生のイメージを持つ。',
+    positive: '新鮮さ、若々しさ、可能性、成長意欲',
+    negative: '未熟さ、軽率さ、まとまりのない印象',
+    brands: ['Android', 'Sprite', '農林水産省（エコ系）'],
+    question: '黄緑を選ぶ人は、今まさに成長・変化の途中にいる人に多い傾向があります。今あなたが「芽吹かせたい」と思っていることは何ですか？',
+    scaleX: 35, scaleY: 20
+  },
+  {
+    id: 'coral', jp: '珊瑚', en: 'CORAL',
+    hex: '#FF6B6B',
+    keywords: ['親しみやすい', '柔らかい情熱', '温かみ', '活力'],
+    effect: '赤の情熱とピンクの優しさが合わさった色。攻撃性を持たない活力で、親しみやすさと明るさを演出する。',
+    positive: '親しみやすさ、ポジティブ、元気、共感力',
+    negative: '軽い印象、主張が弱く見える場合がある',
+    brands: ['Airbnb', 'Pinterest', 'Coral（Googleフォント）'],
+    question: '珊瑚色を選ぶ人は、温かみのある関係性を大切にし、誰もが過ごしやすい雰囲気を作ろうとする傾向があります。あなたが「場を和ませた」と思える瞬間は？',
+    scaleX: 18, scaleY: 38
+  },
+  {
+    id: 'beige', jp: 'ベージュ', en: 'BEIGE',
+    hex: '#D4B483',
+    keywords: ['ナチュラル', '穏やかさ', '余白', 'やさしさ'],
+    effect: '自然素材・温もりを連想させる中立的な色。主張せず、あらゆる色を引き立てる「包容力」を持つ。',
+    positive: '穏やかさ、包容力、上品さ、居心地の良さ',
+    negative: '地味、存在感が薄い、個性に欠けるという見方も',
+    brands: ['MUJI（無印良品）', 'ZARA Home', 'Aesop'],
+    question: 'ベージュを選ぶ人は、飾らない自分らしさと「ありのままで良い」という価値観を大切にする傾向があります。あなたが「素のままでいられる」場面はどこですか？',
+    scaleX: 20, scaleY: 12
+  },
+  {
+    id: 'gray', jp: 'グレー', en: 'GRAY',
+    hex: '#909090',
+    keywords: ['中立', 'バランス', '洗練', '客観性'],
+    effect: '感情を刺激しない中間色。冷静な判断・客観的思考を促す。高級感と知的な落ち着きを演出する。',
+    positive: '客観性、バランス感覚、洗練、冷静さ',
+    negative: '無関心、優柔不断、感情の薄さの印象',
+    brands: ['Apple（スペースグレー）', 'Mercedes-Benz', 'Wikipedia'],
+    question: 'グレーを選ぶ人は、感情に流されず物事を客観的に捉えようとする傾向があります。あなたが「冷静に判断できた」と思える出来事は？',
+    scaleX: 60, scaleY: 52
+  },
+  {
+    id: 'magenta', jp: 'マゼンタ', en: 'MAGENTA',
+    hex: '#C2185B',
+    keywords: ['革新', '大胆', '変革', '個性'],
+    effect: '赤の行動力と紫の独自性が融合した最も「挑戦的」な色。型を破る意志・変革への意欲を象徴する。',
+    positive: '革新性、リーダーシップ、大胆さ、独創性',
+    negative: '過激さ、空回り、自己中心的な印象',
+    brands: ['T-Mobile', 'Barbie（ホットピンク）', 'Adobe（ビビッド系）'],
+    question: 'マゼンタを選ぶ人は「今の当たり前を変えたい」という変革への意識が強い傾向があります。あなたが「これはおかしい、変えたい」と感じた経験は？',
+    scaleX: 42, scaleY: 82
+  },
+  {
+    id: 'forestgreen', jp: '深緑', en: 'FOREST GREEN',
+    hex: '#2D6A4F',
+    keywords: ['深み', '自然共生', '持続可能性', '哲学'],
+    effect: '明るい緑より深く、知性と自然が結びついた色。環境・持続可能性・生命力の深みを表す。',
+    positive: '安定感、持続性、誠実さ、大きな視野',
+    negative: '暗い印象、閉鎖的に見える場合がある',
+    brands: ['John Deere', 'Whole Foods', '環境NPO・サステナビリティブランド'],
+    question: '深緑を選ぶ人は、長期的な視点で物事を考え「社会や自然との繋がり」を大切にする傾向があります。あなたが関心を持つ社会課題は何ですか？',
+    scaleX: 65, scaleY: 78
+  },
+  {
+    id: 'lavender', jp: 'ラベンダー', en: 'LAVENDER',
+    hex: '#9575CD',
+    keywords: ['癒し', '繊細', '直感', '夢想'],
+    effect: '紫の神秘性に白の柔らかさが加わり、緊張をほぐしリラックスを促す。感性・直感・内省を刺激する色。',
+    positive: '繊細さ、感受性、内省力、スピリチュアルな感覚',
+    negative: '現実逃避、優柔不断、ふわふわした印象',
+    brands: ['Hallmark（淡い紫）', 'Bath & Body Works', 'meiji 明治（チョコ系）'],
+    question: 'ラベンダーを選ぶ人は、感受性が豊かで「自分の内側と対話する時間」を大切にする傾向があります。あなたがひとりで考えたい・感じたいことは何ですか？',
+    scaleX: 75, scaleY: 18
+  }
+];
+
+// ===== BUILD HERO BG =====
+const heroBg = document.getElementById('heroBg');
+const allHex = colors.map(c => c.hex);
+for (let i = 0; i < 40; i++) {
+  const d = document.createElement('div');
+  d.style.background = allHex[i % allHex.length];
+  d.style.animationDelay = (Math.random() * 4) + 's';
+  d.style.animationDuration = (3 + Math.random() * 3) + 's';
+  heroBg.appendChild(d);
+}
+
+// ===== BUILD COLOR GRID =====
+const grid = document.getElementById('colorGrid');
+let activeCard = null;
+
+colors.forEach(c => {
+  const card = document.createElement('div');
+  card.className = 'color-card';
+  card.innerHTML = `
+    <div class="color-swatch" style="background:${c.hex}">
+      <span class="color-name-jp">${c.jp}</span>
+    </div>
+    <div class="color-card-body">
+      <div class="color-name-en">${c.en}</div>
+      <div class="color-keywords">${c.keywords.map(k => `<span class="kw">${k}</span>`).join('')}</div>
+    </div>
+  `;
+  card.onclick = () => showDetail(c, card);
+  grid.appendChild(card);
+});
+
+function showDetail(c, card) {
+  if (activeCard) activeCard.classList.remove('active');
+  card.classList.add('active');
+  activeCard = card;
+
+  const panel = document.getElementById('detailPanel');
+  panel.classList.remove('show');
+  setTimeout(() => {
+    panel.innerHTML = `
+      <div class="detail-header">
+        <div class="detail-dot" style="background:${c.hex}"></div>
+        <div>
+          <div class="detail-title">${c.jp}</div>
+          <div class="detail-en">${c.en}</div>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <div class="detail-box-label">心理効果 EFFECT</div>
+          <p>${c.effect}</p>
+        </div>
+        <div class="detail-box">
+          <div class="detail-box-label">プラス印象 POSITIVE</div>
+          <p>${c.positive}</p>
+        </div>
+        <div class="detail-box">
+          <div class="detail-box-label">注意点 CAUTION</div>
+          <p>${c.negative}</p>
+        </div>
+      </div>
+      <div class="detail-box-label" style="margin-bottom:8px">使用ブランド BRANDS</div>
+      <div class="detail-brands">${c.brands.map(b => `<span class="brand-tag">${b}</span>`).join('')}</div>
+      <div class="think-q">
+        <strong>THINK / 考えてみよう</strong>
+        ${c.question}
+      </div>
+    `;
+    panel.classList.add('show');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 50);
+}
+
+// ===== BUILD IMAGE SCALE =====
+const canvas = document.getElementById('scaleCanvas');
+
+colors.forEach(c => {
+  const dot = document.createElement('div');
+  dot.className = 'scale-dot';
+  dot.style.background = c.hex;
+  dot.style.left = c.scaleX + '%';
+  dot.style.top = (100 - c.scaleY) + '%';
+
+  let tooltip = null;
+  dot.onmouseenter = () => {
+    tooltip = document.createElement('div');
+    tooltip.style.cssText = `
+      position:absolute;
+      background:#111;
+      color:#f0ece4;
+      padding:4px 10px;
+      border-radius:6px;
+      font-size:11px;
+      white-space:nowrap;
+      pointer-events:none;
+      z-index:100;
+      top:-30px;
+      left:50%;
+      transform:translateX(-50%);
+      border:1px solid rgba(255,255,255,0.1);
+    `;
+    tooltip.textContent = c.jp + ' / ' + c.en;
+    dot.style.position = 'absolute';
+    dot.appendChild(tooltip);
+  };
+  dot.onmouseleave = () => {
+    if (tooltip) { tooltip.remove(); tooltip = null; }
+  };
+
+  canvas.appendChild(dot);
+});
+
+// ===== BUILD WORK SECTION =====
+const workPick = document.getElementById('workPick');
+let selectedColors = [];
+
+colors.forEach(c => {
+  const btn = document.createElement('div');
+  btn.className = 'work-color-btn';
+  btn.style.background = c.hex;
+  btn.title = c.jp;
+  btn.onclick = () => {
+    const idx = selectedColors.indexOf(c);
+    if (idx > -1) {
+      selectedColors.splice(idx, 1);
+      btn.classList.remove('selected');
+    } else {
+      if (selectedColors.length >= 3) {
+        const first = selectedColors.shift();
+        workPick.querySelectorAll('.work-color-btn')[colors.indexOf(first)].classList.remove('selected');
+      }
+      selectedColors.push(c);
+      btn.classList.add('selected');
+    }
+  };
+  workPick.appendChild(btn);
+});
+
+function showWorkResult() {
+  if (selectedColors.length === 0) {
+    alert('色を1〜3色選んでください');
+    return;
+  }
+
+  const names = selectedColors.map(c => c.jp).join('・');
+  const positives = [...new Set(selectedColors.flatMap(c => c.positive.split('、')))].slice(0, 6).join('、');
+  const questions = selectedColors.map(c => `<br>🎨 <strong>${c.jp}</strong>：${c.question}`).join('');
+
+  const result = document.getElementById('workResult');
+  document.getElementById('workResultTitle').innerHTML =
+    `あなたのイメージカラー：${selectedColors.map(c => `<span style="color:${c.hex}">${c.jp}</span>`).join(' + ')}`;
+  document.getElementById('workResultText').innerHTML =
+    `選んだ色が示すあなたのキーワードは「<strong>${positives}</strong>」です。${questions}<br><br>
+    これらのキーワードが、自分のどんな行動・経験と重なりますか？下の欄に書いてみましょう。`;
+
+  result.classList.add('show');
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
